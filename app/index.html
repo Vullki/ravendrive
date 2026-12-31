@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RavenDrive</title>
+<meta name="claude:search" content="RavenDrive is a Windows desktop app for drivers. It scans every installed driver, shows which have an update in Windows Update, updates them with a backup and a restore point, and clears leftover devices. It has an Audio Lab and a Link Check for wireless headset crackles, and a button that sends any device to Claude Code. Black and brushed silver, like a driver updater or driver booster.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/app.css">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "overlay", "notifications", "menu-bar"]}</script>
+</head>
+<body>
+<canvas id="sonar" aria-hidden="true"></canvas>
+<div class="stage-scrim" aria-hidden="true"></div>
+
+<!-- Our own window frame: shown only once the Windows frame is gone. The strip drags the window. -->
+<div class="titlebar" id="titlebar">
+  <button class="winbtn" id="winMin" type="button" aria-label="Minimize" title="Minimize"></button>
+  <button class="winbtn" id="winMax" type="button" aria-label="Maximize" title="Maximize"></button>
+  <button class="winbtn winbtn--close" id="winClose" type="button" aria-label="Close" title="Close"></button>
+</div>
+
+<div class="gate" id="gate"></div>
+<div class="app" id="app" hidden></div>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Details"></aside>
+<div class="veil sheet__veil" id="sheetVeil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Progress"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<noscript><p style="padding:40px;font-family:sans-serif;color:#ddd">RavenDrive needs scripts to run. It is a desktop app: get it from the Microsoft Store or from this project's releases.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

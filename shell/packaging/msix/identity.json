@@ -1,0 +1,7 @@
+{
+  "_comment": "RavenDrive's Microsoft Store identity, from Partner Center > RavenDrive > Product identity (Store ID 9NWLHJMJNSMX, name reserved 2026-12-31). Not secret: every published package carries it. Package Family Name: Vullki.RavenDrive_chmxt52reha4r",
+  "name": "Vullki.RavenDrive",
+  "publisher": "CN=0B8985FB-C958-42F5-A1EA-DDDA3583E210",
+  "publisher_display": "Vullki",
+  "display_name": "RavenDrive"
+}

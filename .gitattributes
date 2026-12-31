@@ -1,0 +1,3 @@
+# Keep line endings as written (LF), so the packed scripts hash the same on every checkout
+* text=auto eol=lf
+*.woff2 binary

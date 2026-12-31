@@ -1,0 +1,16 @@
+# Local test output
+qa/
+
+# Editor and agent settings
+.claude/
+CLAUDE.md
+.remember/
+
+# Satoshi (Fontshare, ITF Free Font License): its files may not be put in a repository
+app/fonts/Satoshi-*
+
+# Usual leftovers
+node_modules/
+*.log
+Thumbs.db
+.DS_Store

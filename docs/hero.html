@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Source of docs/hero.jpg, the image at the top of the README. 1280 x 640.
+     Open it in a browser to see it; docs/hero.jpg is a screenshot of this page at twice the size. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RavenDrive hero</title>
+<style>
+  @font-face { font-family: "Inter Display"; src: url("../app/fonts/InterDisplay-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Inter Display"; src: url("../app/fonts/InterDisplay-Medium.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../app/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+
+  :root {
+    --cx: 322px; --cy: 320px;
+    --silver: linear-gradient(180deg, #DCDCDC 0%, #C2C2C2 30%, #808080 62%, #464646 100%);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; }
+  .hero { position: relative; width: 1280px; height: 640px; overflow: hidden; background: #050505;
+    font-family: "Inter Display", "Inter", "Segoe UI Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* The sweep: one bright edge and the light it leaves behind. */
+  .beam { position: absolute; inset: 0;
+    background: conic-gradient(from 0deg at var(--cx) var(--cy),
+      transparent 0deg, transparent 104deg,
+      rgba(255, 255, 255, .05) 120deg, rgba(255, 255, 255, .12) 136deg, rgba(255, 255, 255, .21) 148deg, rgba(255, 255, 255, .42) 153.7deg,
+      rgba(255, 255, 255, .0) 154deg, transparent 360deg);
+    -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent 183px, rgba(0, 0, 0, .85) 250px, rgba(0, 0, 0, .6) 560px, transparent 1080px);
+            mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent 183px, rgba(0, 0, 0, .85) 250px, rgba(0, 0, 0, .6) 560px, transparent 1080px); }
+
+  svg { position: absolute; inset: 0; width: 1280px; height: 640px; }
+
+  .scrim { position: absolute; inset: 0;
+    background: radial-gradient(115% 120% at 30% 50%, transparent 0%, transparent 44%, rgba(0, 0, 0, .62) 100%); }
+
+  .copy { position: absolute; left: 574px; top: 0; height: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .name { margin: 0; font-weight: 500; font-size: 54px; line-height: 1; letter-spacing: .32em; white-space: nowrap;
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, rgba(0, 0, 0, .06) 1px 2px), var(--silver);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .line { margin: 22px 0 0; font-size: 23px; letter-spacing: .01em; color: rgba(230, 228, 223, .62); }
+  .rule { width: 56px; height: 1px; margin: 34px 0 18px; background: rgba(255, 255, 255, .22); }
+  .by { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-size: 12.5px; letter-spacing: .30em; color: rgba(230, 228, 223, .5); }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="beam"></div>
+  <svg id="art" viewBox="0 0 1280 640" aria-hidden="true">
+    <defs>
+      <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCDCDC"/><stop offset=".3" stop-color="#C2C2C2"/>
+        <stop offset=".62" stop-color="#808080"/><stop offset="1" stop-color="#464646"/>
+      </linearGradient>
+      <radialGradient id="disc" cx=".42" cy=".34" r=".8">
+        <stop offset="0" stop-color="#1b1b1b"/><stop offset=".6" stop-color="#0a0a0a"/><stop offset="1" stop-color="#050505"/>
+      </radialGradient>
+      <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <g id="rings" fill="none" stroke="#fff"></g>
+    <g id="dust" fill="#fff"></g>
+    <g id="dial"></g>
+  </svg>
+  <div class="scrim"></div>
+  <div class="copy">
+    <h1 class="name">RAVENDRIVE</h1>
+    <p class="line">drivers, measured</p>
+    <div class="rule"></div>
+    <div class="by">BY VULLKI</div>
+  </div>
+</div>
+<script>
+  const NS = 'http://www.w3.org/2000/svg', CX = 322, CY = 320;
+  const el = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const at = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+  // A fixed seed: the picture is the same every time it is drawn.
+  let seed = 20261231; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+
+  // Range rings and the two axes.
+  const rings = document.getElementById('rings');
+  for (let r = 268, i = 0; r < 1150; r += 88, i++) el(rings, 'circle', { cx: CX, cy: CY, r, 'stroke-opacity': Math.max(.03, .09 - i * .006), 'stroke-width': 1 });
+  el(rings, 'line', { x1: 0, y1: CY + .5, x2: 1280, y2: CY + .5, 'stroke-opacity': .045 });
+  el(rings, 'line', { x1: CX + .5, y1: 0, x2: CX + .5, y2: 640, 'stroke-opacity': .045 });
+
+  // What the sweep has found: brighter the more recently it passed.
+  const dust = document.getElementById('dust');
+  for (let i = 0; i < 260; i++) {
+    const deg = rnd() * 360, r = 205 + Math.pow(rnd(), .8) * 900, [x, y] = at(r, deg);
+    if (x < 6 || x > 1274 || y < 6 || y > 634) continue;
+    if (x > 548 && x < 1130 && y > 232 && y < 410) continue;                     // keep the words clear
+    const behind = ((153.6 - deg) % 360 + 360) % 360;                            // degrees since the sweep passed
+    const fresh = Math.max(0, 1 - behind / 150), size = .9 + rnd() * 1.25 + fresh * .7;
+    const o = (.12 + rnd() * .18 + fresh * .55) * Math.max(.35, 1 - r / 1300);
+    if (fresh > .25) el(dust, 'circle', { cx: x, cy: y, r: size * 2.6, opacity: o * .5, filter: 'url(#glow)' });
+    el(dust, 'circle', { cx: x, cy: y, r: size, opacity: Math.min(.92, o) });
+  }
+
+  // The dial: the app's mark, drawn large.
+  const dial = document.getElementById('dial');
+  el(dial, 'circle', { cx: CX, cy: CY, r: 150, fill: '#000', opacity: .55, filter: 'url(#soft)' });
+  for (let i = 0; i < 120; i++) {
+    const long = i % 10 === 0, mid = i % 5 === 0, [x1, y1] = at(163, i * 3), [x2, y2] = at(long ? 181 : mid ? 175 : 171, i * 3);
+    el(dial, 'line', { x1, y1, x2, y2, stroke: '#fff', 'stroke-opacity': long ? .55 : mid ? .32 : .17, 'stroke-width': long ? 1.4 : 1 });
+  }
+  el(dial, 'circle', { cx: CX, cy: CY, r: 149, fill: 'url(#disc)' });
+  // The wedge between the inner ring and the rim, from twelve o'clock to two.
+  const [ax, ay] = at(141, 0), [bx, by] = at(141, 62), [dx, dy] = at(76, 62), [ex, ey] = at(76, 0);
+  el(dial, 'path', { d: `M${ax} ${ay} A141 141 0 0 1 ${bx} ${by} L${dx} ${dy} A76 76 0 0 0 ${ex} ${ey} Z`, fill: 'url(#silver)', opacity: .9 });
+  el(dial, 'circle', { cx: CX, cy: CY, r: 149, fill: 'none', stroke: 'url(#silver)', 'stroke-width': 5 });
+  el(dial, 'circle', { cx: CX, cy: CY, r: 70, fill: '#070707', stroke: 'url(#silver)', 'stroke-width': 4.5 });
+  el(dial, 'circle', { cx: CX, cy: CY, r: 17, fill: '#E8E8E8' });
+</script>
+</body>
+</html>

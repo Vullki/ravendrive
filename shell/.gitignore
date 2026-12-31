@@ -1,0 +1,6 @@
+# The virtual environment and build output stay out of git.
+.venv/
+build/
+dist/
+out/
+__pycache__/
